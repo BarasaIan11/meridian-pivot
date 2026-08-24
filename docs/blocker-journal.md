@@ -56,3 +56,39 @@ surfacing errors to the caller.
 ### Time-box
 
 Target: 4 hours. Actual: ~3.5 hours.
+
+## Addendum — Scenario Correction & Day 3 Rebuild (Solstice Events)
+
+### Blocker: wrong client scenario built initially
+
+Built the full Day 3 deliverable (poller, cache, query endpoint)
+against a warehouse-inventory scenario (Northstar Retail Co.) taken
+from the course overview document's example. When the actual Day 4
+Pivot Event handout arrived, it named a different client entirely —
+Solstice Events Co., an event check-in kiosk with a synchronous
+badge-printer integration.
+
+- _Fix:_ archived the warehouse work rather than deleting it
+  (`archive/northstar-warehouse-reference/`, with a README explaining
+  why), and rebuilt the real Day 3 spec from scratch at `src/sync/`
+  against the correct scenario.
+- _Lesson:_ the overview document's named client isn't guaranteed to
+  be the actual assigned scenario -- the pivot handout is the source
+  of truth for what's really being built, and should be checked
+  against assumptions made earlier in the sprint, not just treated as
+  a delta on top of them.
+
+### Blocker: background server processes and startup ordering
+
+Running the mock printer server and the check-in service as separate
+background (`&`) commands across _separate_ tool invocations resulted
+in "Connection refused" errors for every check-in call -- the printer
+process wasn't reliably alive by the time requests were sent.
+
+- _Fix:_ started both processes and ran all test requests within a
+  single shell invocation (one subshell), with explicit `sleep`
+  between starting each service and using it, so process lifetimes
+  and request timing were guaranteed to overlap correctly.
+- _Lesson:_ same environment quirk as Assignment 1's background-
+  process blocker -- reinforces treating "start a server, then curl
+  it" as one atomic unit of work, not two independent steps.
