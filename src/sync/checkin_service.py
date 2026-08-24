@@ -1,4 +1,22 @@
 """
+!!! DEPRECATED as of the Day 4 Pivot Event !!!
+
+This synchronous check-in service is SUPERSEDED by the async
+webhook-based model at src/webhook/receiver.py, per Solstice Events'
+mandatory pivot: the badge-printer vendor is deprecating the
+synchronous print API this service depends on.
+
+Do NOT run this alongside src/webhook/receiver.py in the actual
+deliverable -- it is kept in the repo only so the pivot's Scope Delta
+Analysis (docs/scope-delta.md) can reference a concrete "before"
+implementation. See docs/scope-delta.md for what changed and why.
+
+---
+
+Event check-in kiosk service (Day 3 original spec, Solstice Events Co.)
+
+Flow per the client-role handout:
+  
 Event check-in kiosk service (Day 3 original spec, Solstice Events Co.)
 
 Flow per the client-role handout:
